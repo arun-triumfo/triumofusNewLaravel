@@ -1,0 +1,87 @@
+@extends('admin.layouts.app')
+@section('title','Create Rental Exhibition')
+@section('breadcrumb')<strong>Create Rental Exhibition</strong>@endsection
+@section('content')
+
+<style>
+.form-container { max-width: 1200px; margin: 0 auto; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 6px; color: #374151; font-size: 14px; }
+.form-control { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; transition: all 0.2s; }
+.form-control:focus { outline: none; border-color: #0b5ed7; box-shadow: 0 0 0 3px rgba(11,94,215,0.1); }
+.section-title { font-size: 16px; font-weight: 600; color: #111827; margin: 24px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+.section-title:first-child { margin-top: 0; }
+</style>
+
+<div class="form-container">
+	<div class="card">
+		<h3 style="margin: 0 0 20px; color: #111827;">Create Rental Exhibition</h3>
+		<form method="POST" action="{{ route('insert-rentalexhibition') }}" enctype="multipart/form-data">
+			@csrf
+			
+			<div class="section-title">Basic Information</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				<div class="form-group">
+					<label>SKU Code <span style="color:#ef4444;">*</span></label>
+					<input type="text" name="skucode" class="form-control" required placeholder="e.g., BOOTH-001">
+				</div>
+				<div class="form-group">
+					<label>Booth Size <span style="color:#ef4444;">*</span></label>
+					<select name="boothsize" class="form-control" required>
+						<option value="">Select Booth Size</option>
+						@foreach($boothsize as $size)
+						<option value="{{ $size->boothsize }}">{{ $size->boothsize }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Page to Display <span style="color:#ef4444;">*</span></label>
+					<select name="pagetodisplay" class="form-control" required>
+						<option value="">Select Page</option>
+						@foreach($pagenav as $page)
+						<option value="{{ $page->id }}">{{ $page->p_name }}</option>
+						@endforeach
+					</select>
+				</div>
+				<div class="form-group">
+					<label>Booth Type</label>
+					<input type="text" name="boothtype" class="form-control" placeholder="e.g., Inline, Island">
+				</div>
+			</div>
+
+			<div class="section-title">Images</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				<div class="form-group">
+					<label>Thumbnail</label>
+					<input type="file" name="thumbnail" class="form-control" accept="image/*">
+				</div>
+				<div class="form-group">
+					<label>Alt Tag</label>
+					<input type="text" name="alttag" class="form-control">
+				</div>
+				<div class="form-group" style="grid-column: 1 / -1;">
+					<label>Additional Images (Multiple)</label>
+					<input type="file" name="uploadmore[]" class="form-control" accept="image/webp,image/jpg" multiple>
+					<small style="color: #6b7280; font-size: 12px;">Allowed: webp, jpg</small>
+				</div>
+			</div>
+
+			<div class="section-title">SEO Settings</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				<div class="form-group" style="grid-column: 1 / -1;">
+					<label>Meta Title</label>
+					<input type="text" name="metatitle" class="form-control">
+				</div>
+				<div class="form-group" style="grid-column: 1 / -1;">
+					<label>Meta Description</label>
+					<textarea name="metadesc" rows="3" class="form-control"></textarea>
+				</div>
+			</div>
+
+			<div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #e5e7eb; display: flex; gap: 12px;">
+				<button type="submit" class="btn" style="padding: 10px 24px;">Create Rental</button>
+				<a href="{{ url('admin-panel/view-rentalexhibition') }}" class="btn secondary" style="padding: 10px 24px;">Cancel</a>
+			</div>
+		</form>
+	</div>
+</div>
+@endsection
