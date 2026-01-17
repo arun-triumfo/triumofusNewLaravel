@@ -34,7 +34,8 @@
 				</div>
 				<div class="form-group">
 					<label>Country <span style="color:#ef4444;">*</span></label>
-					<select name="eventcountry" class="form-control" required>
+					<select name="eventcountry" id="eventcountry" class="form-control" required>
+						<option value="">Select Country</option>
 						@foreach($country as $c)
 						<option value="{{ $c->id }}" {{ $item->country_id==$c->id?'selected':'' }}>{{ $c->name }}</option>
 						@endforeach
@@ -42,19 +43,20 @@
 				</div>
 				<div class="form-group">
 					<label>City <span style="color:#ef4444;">*</span></label>
-					<select name="eventcity" class="form-control" required>
+					<select name="eventcity" id="eventcity" class="form-control" required>
+						<option value="">Select City</option>
 						@foreach($city as $ct)
-						<option value="{{ $ct->id }}" {{ $item->city_id==$ct->id?'selected':'' }}>{{ $ct->name }}</option>
+						<option value="{{ $ct->id }}" data-country="{{ $ct->country_id }}" {{ $item->city_id==$ct->id?'selected':'' }}>{{ $ct->name }}</option>
 						@endforeach
 					</select>
 				</div>
 				<div class="form-group">
 					<label>Start Date <span style="color:#ef4444;">*</span></label>
-					<input type="date" name="startdate" value="{{ $item->start_date }}" class="form-control" required>
+					<input type="date" name="startdate" value="{{ $item->start_date ? date('Y-m-d', strtotime($item->start_date)) : '' }}" class="form-control" required>
 				</div>
 				<div class="form-group">
 					<label>End Date <span style="color:#ef4444;">*</span></label>
-					<input type="date" name="enddate" value="{{ $item->end_date }}" class="form-control" required>
+					<input type="date" name="enddate" value="{{ $item->end_date ? date('Y-m-d', strtotime($item->end_date)) : '' }}" class="form-control" required>
 				</div>
 				<div class="form-group">
 					<label>Sidebar Limit</label>
@@ -86,7 +88,7 @@
 			</div>
 			<div class="form-group">
 				<label>Description</label>
-				<textarea name="topdesc" rows="4" class="form-control">{{ $item->description }}</textarea>
+				<textarea name="topdesc" id="topDescription" rows="4" class="form-control">{{ $item->description }}</textarea>
 			</div>
 			<div class="form-group">
 				<label>Bottom Title</label>
@@ -94,8 +96,26 @@
 			</div>
 			<div class="form-group">
 				<label>Bottom Description</label>
-				<textarea name="botdesc" rows="4" class="form-control">{{ $item->bottom_desc }}</textarea>
+				<textarea name="botdesc" id="bottomDescription" rows="4" class="form-control">{{ $item->bottom_desc }}</textarea>
 			</div>
+			
+			@if($item->created_by || $item->updated_by)
+			<div class="section-title">Audit Information</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				@if($item->created_by)
+				<div class="form-group">
+					<label>Created By</label>
+					<input type="text" value="{{ $item->created_by }}" class="form-control" readonly style="background-color: #f3f4f6;">
+				</div>
+				@endif
+				@if($item->updated_by)
+				<div class="form-group">
+					<label>Last Updated By</label>
+					<input type="text" value="{{ $item->updated_by }}" class="form-control" readonly style="background-color: #f3f4f6;">
+				</div>
+				@endif
+			</div>
+			@endif
 
 			<div class="section-title">SEO Settings</div>
 			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
@@ -116,4 +136,96 @@
 		</form>
 	</div>
 </div>
+
+<!-- Select2 CSS and JS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+	// Initialize Select2 for Country dropdown
+	$(document).ready(function() {
+		$('#eventcountry').select2({
+			placeholder: 'Search and select country...',
+			allowClear: true,
+			width: '100%'
+		});
+		
+		// Initialize Select2 for City dropdown
+		$('#eventcity').select2({
+			placeholder: 'Search and select city...',
+			allowClear: true,
+			width: '100%'
+		});
+		
+		// Filter cities based on selected country
+		$('#eventcountry').on('change', function() {
+			var selectedCountryId = $(this).val();
+			var citySelect = $('#eventcity');
+			
+			if(selectedCountryId) {
+				citySelect.find('option').each(function() {
+					var cityCountryId = $(this).data('country');
+					if(cityCountryId == selectedCountryId || $(this).val() == '') {
+						$(this).show();
+					} else {
+						$(this).hide();
+					}
+				});
+				// Don't clear if city is already selected and belongs to the country
+				var currentCityCountry = citySelect.find('option:selected').data('country');
+				if(currentCityCountry != selectedCountryId) {
+					citySelect.val('').trigger('change');
+				}
+			} else {
+				citySelect.find('option').show();
+				citySelect.val('').trigger('change');
+			}
+		});
+	});
+</script>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+	CKEDITOR.replace('topDescription', {
+		height: 300,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+
+	CKEDITOR.replace('bottomDescription', {
+		height: 300,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+</script>
 @endsection

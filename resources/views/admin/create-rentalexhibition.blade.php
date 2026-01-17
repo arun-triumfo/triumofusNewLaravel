@@ -65,6 +65,18 @@
 				</div>
 			</div>
 
+			<div class="section-title">Content</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				<div class="form-group" style="grid-column: 1 / -1;">
+					<label>Title</label>
+					<input type="text" name="title" class="form-control" placeholder="Enter title">
+				</div>
+				<div class="form-group" style="grid-column: 1 / -1;">
+					<label>Description</label>
+					<textarea name="description" id="description" rows="10" class="form-control"></textarea>
+				</div>
+			</div>
+
 			<div class="section-title">SEO Settings</div>
 			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
 				<div class="form-group" style="grid-column: 1 / -1;">
@@ -84,4 +96,28 @@
 		</form>
 	</div>
 </div>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+	CKEDITOR.replace('description', {
+		height: 400,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+</script>
 @endsection

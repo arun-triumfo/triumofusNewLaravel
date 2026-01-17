@@ -30,7 +30,7 @@
 				</div>
 				<div class="form-group">
 					<label>Country <span style="color:#ef4444;">*</span></label>
-					<select name="eventcountry" class="form-control" required>
+					<select name="eventcountry" id="eventcountry" class="form-control" required>
 						<option value="">Select Country</option>
 						@foreach($country as $c)
 						<option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -39,10 +39,10 @@
 				</div>
 				<div class="form-group">
 					<label>City <span style="color:#ef4444;">*</span></label>
-					<select name="eventcity" class="form-control" required>
+					<select name="eventcity" id="eventcity" class="form-control" required>
 						<option value="">Select City</option>
 						@foreach($city as $ct)
-						<option value="{{ $ct->id }}">{{ $ct->name }}</option>
+						<option value="{{ $ct->id }}" data-country="{{ $ct->country_id }}">{{ $ct->name }}</option>
 						@endforeach
 					</select>
 				</div>
@@ -73,7 +73,7 @@
 			</div>
 			<div class="form-group">
 				<label>Description</label>
-				<textarea name="topdesc" rows="4" class="form-control"></textarea>
+				<textarea name="topdesc" id="topDescription" rows="4" class="form-control"></textarea>
 			</div>
 			<div class="form-group">
 				<label>Bottom Title</label>
@@ -81,7 +81,7 @@
 			</div>
 			<div class="form-group">
 				<label>Bottom Description</label>
-				<textarea name="botdesc" rows="4" class="form-control"></textarea>
+				<textarea name="botdesc" id="bottomDescription" rows="4" class="form-control"></textarea>
 			</div>
 
 			<div class="section-title">SEO Settings</div>
@@ -103,4 +103,92 @@
 		</form>
 	</div>
 </div>
+
+<!-- Select2 CSS and JS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+	// Initialize Select2 for Country dropdown
+	$(document).ready(function() {
+		$('#eventcountry').select2({
+			placeholder: 'Search and select country...',
+			allowClear: true,
+			width: '100%'
+		});
+		
+		// Initialize Select2 for City dropdown
+		$('#eventcity').select2({
+			placeholder: 'Search and select city...',
+			allowClear: true,
+			width: '100%'
+		});
+		
+		// Filter cities based on selected country
+		$('#eventcountry').on('change', function() {
+			var selectedCountryId = $(this).val();
+			var citySelect = $('#eventcity');
+			
+			if(selectedCountryId) {
+				citySelect.find('option').each(function() {
+					var cityCountryId = $(this).data('country');
+					if(cityCountryId == selectedCountryId || $(this).val() == '') {
+						$(this).show();
+					} else {
+						$(this).hide();
+					}
+				});
+				citySelect.val('').trigger('change');
+			} else {
+				citySelect.find('option').show();
+				citySelect.val('').trigger('change');
+			}
+		});
+	});
+</script>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+	CKEDITOR.replace('topDescription', {
+		height: 300,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+
+	CKEDITOR.replace('bottomDescription', {
+		height: 300,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+</script>
 @endsection

@@ -17,7 +17,9 @@ class blog extends Model
 		'meta_title',
 		'metadesc',
 		'latestblog',
-		'status'
+		'status',
+		'created_by',
+		'updated_by'
 	];
 }
 

@@ -48,8 +48,26 @@
 			<div class="section-title">Content</div>
 			<div class="form-group">
 				<label>Blog Description <span style="color:#ef4444;">*</span></label>
-				<textarea name="descrption" rows="8" class="form-control" required>{{ $item->blogdesc }}</textarea>
+				<textarea name="descrption" id="blogDescription" rows="8" class="form-control" required>{{ $item->blogdesc }}</textarea>
 			</div>
+			
+			@if($item->created_by || $item->updated_by)
+			<div class="section-title">Audit Information</div>
+			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+				@if($item->created_by)
+				<div class="form-group">
+					<label>Created By</label>
+					<input type="text" value="{{ $item->created_by }}" class="form-control" readonly style="background-color: #f3f4f6;">
+				</div>
+				@endif
+				@if($item->updated_by)
+				<div class="form-group">
+					<label>Last Updated By</label>
+					<input type="text" value="{{ $item->updated_by }}" class="form-control" readonly style="background-color: #f3f4f6;">
+				</div>
+				@endif
+			</div>
+			@endif
 
 			<div class="section-title">Featured Image</div>
 			<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
@@ -87,4 +105,28 @@
 		</form>
 	</div>
 </div>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+	CKEDITOR.replace('blogDescription', {
+		height: 500,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+</script>
 @endsection

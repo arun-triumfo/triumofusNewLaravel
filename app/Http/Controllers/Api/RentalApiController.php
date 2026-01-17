@@ -46,7 +46,7 @@ class RentalApiController extends Controller
 				], 400);
 			}
 			
-			// Get rental data
+			// Get rental data - sorted by click_count (descending), then by skucode
 			$rentalData = DB::table('rentalexhibitions')
 				->select(
 					'rentalexhibitions.skucode',
@@ -55,6 +55,7 @@ class RentalApiController extends Controller
 					'rentalexhibitions.url',
 					'rentalexhibitions.thumbnail',
 					'rentalexhibitions.alttag',
+					'rentalexhibitions.click_count',
 					'navigations.p_slug',
 					'navigations.id as mainnavid'
 				)
@@ -63,6 +64,7 @@ class RentalApiController extends Controller
 					['rentalexhibitions.boothsize', $boothSize],
 					['rentalexhibitions.status', '1']
 				])
+				->orderBy('rentalexhibitions.click_count', 'DESC')
 				->orderBy('rentalexhibitions.skucode', 'DESC')
 				->get();
 			
@@ -76,17 +78,23 @@ class RentalApiController extends Controller
 					->select('id','skucode','boothsize','url','thumbnail','alttag','navid')
 					->where('status', '1')
 					->where('boothsize', $boothSize)
-					->where('skucode', $subUrl)
+					->whereRaw('LOWER(skucode) = ?', [strtolower($subUrl)])
 					->first();
 			}
-			
 			$selectedRentalId = null;
 			if ($selectedRental) {
 				$selectedRentalId = $selectedRental->id;
-			} elseif (isset($rentalData[0])) {
-				// Fallback to first product for image gallery if SKU not found or not provided
-				$firstRental = DB::table('rentalexhibitions')->select('id')->where('skucode', $rentalData[0]->skucode)->first();
-				$selectedRentalId = $firstRental ? $firstRental->id : null;
+			} elseif ($rentalData->isNotEmpty()) {
+				$firstSku = $rentalData[0]->skucode ?? null;
+				if ($firstSku) {
+					$firstRental = DB::table('rentalexhibitions')
+						->select('id')
+						->where('status', '1')
+						->where('boothsize', $boothSize)
+						->whereRaw('LOWER(skucode) = ?', [strtolower($firstSku)])
+						->first();
+					$selectedRentalId = $firstRental->id ?? null;
+				}
 			}
 			
 			$imagedata = collect();
@@ -167,15 +175,14 @@ class RentalApiController extends Controller
 					->select('id','skucode','boothsize','url','thumbnail','alttag','navid')
 					->where('status', '1')
 					->where('boothsize', $boothSize)
-					->where('skucode', $subUrl)
+					->whereRaw('LOWER(skucode) = ?', [strtolower($subUrl)])
 					->first();
 			}
-			
 			$selectedRentalId = null;
 			if ($selectedRental) {
 				$selectedRentalId = $selectedRental->id;
-			} elseif (isset($rentalData[0])) {
-				$selectedRentalId = $rentalData[0]->id;
+			} elseif ($rentalData->isNotEmpty()) {
+				$selectedRentalId = $rentalData[0]->id ?? null;
 			}
 			
 			$imagedata = collect();
@@ -222,7 +229,7 @@ class RentalApiController extends Controller
 			$boothSizeParts = explode('-', $boothSizeUrl);
 			$boothSize = $boothSizeParts[0]; // This will get "10x10" from "10x10-trade-show-booth"
 			
-			// Get rental data
+			// Get rental data - sorted by click_count (descending), then by skucode
 			$rentalData = DB::table('rentalexhibitions')
 				->select(
 					'rentalexhibitions.id',
@@ -232,6 +239,7 @@ class RentalApiController extends Controller
 					'rentalexhibitions.url',
 					'rentalexhibitions.thumbnail',
 					'rentalexhibitions.alttag',
+					'rentalexhibitions.click_count',
 					'navigations.p_slug',
 					'navigations.id as mainnavid',
 					'metatitle',
@@ -242,6 +250,7 @@ class RentalApiController extends Controller
 					['rentalexhibitions.boothsize', $boothSize],
 					['rentalexhibitions.status', '1']
 				])
+				->orderBy('rentalexhibitions.click_count', 'DESC')
 				->orderBy('rentalexhibitions.skucode', 'DESC')
 				->get();
 			
@@ -480,5 +489,115 @@ class RentalApiController extends Controller
 		}
 		
 		return null;
+	}
+
+	/**
+	 * Track click on booth design
+	 * 
+	 * @param Request $request
+	 * @return \Illuminate\Http\JsonResponse
+	 */
+	public function trackClick(Request $request)
+	{
+		try {
+			$productId = $request->input('product_id'); // This can be ID, skucode, or url
+			$boothSize = $request->input('booth_size');
+			
+			if (!$productId) {
+				return response()->json([
+					'success' => false,
+					'message' => 'Product ID is required'
+				], 400);
+			}
+
+			// Find the rental exhibition by ID, skucode, or url
+			$rental = DB::table('rentalexhibitions')
+				->where(function($query) use ($productId) {
+					$query->where('id', $productId)
+						->orWhere('skucode', $productId)
+						->orWhere('url', $productId);
+				})
+				->where('status', '1')
+				->first();
+
+			if (!$rental) {
+				return response()->json([
+					'success' => false,
+					'message' => 'Booth design not found'
+				], 404);
+			}
+
+			// Increment click count
+			DB::table('rentalexhibitions')
+				->where('id', $rental->id)
+				->increment('click_count', 1);
+
+			// Get updated click count
+			$updatedRental = DB::table('rentalexhibitions')
+				->where('id', $rental->id)
+				->first();
+
+			return response()->json([
+				'success' => true,
+				'message' => 'Click tracked successfully',
+				'click_count' => $updatedRental->click_count ?? 0
+			]);
+		} catch (\Exception $e) {
+			return response()->json([
+				'success' => false,
+				'message' => 'Error tracking click: ' . $e->getMessage()
+			], 500);
+		}
+	}
+
+	/**
+	 * Get click statistics for admin
+	 * 
+	 * @param Request $request
+	 * @return \Illuminate\Http\JsonResponse
+	 */
+	public function getClickStatistics(Request $request)
+	{
+		try {
+			$boothSize = $request->input('booth_size');
+			$limit = $request->input('limit', 100);
+
+			$query = DB::table('rentalexhibitions')
+				->select(
+					'id',
+					'skucode',
+					'boothsize',
+					'url',
+					'thumbnail',
+					'click_count',
+					'status'
+				)
+				->where('status', '1');
+
+			if ($boothSize) {
+				$query->where('boothsize', $boothSize);
+			}
+
+			$statistics = $query->orderBy('click_count', 'DESC')
+				->orderBy('skucode', 'ASC')
+				->limit($limit)
+				->get();
+
+			$totalClicks = DB::table('rentalexhibitions')
+				->where('status', '1')
+				->sum('click_count');
+
+			return response()->json([
+				'success' => true,
+				'data' => $statistics,
+				'total_clicks' => $totalClicks,
+				'total_designs' => $statistics->count()
+			]);
+		} catch (\Exception $e) {
+			return response()->json([
+				'success' => false,
+				'message' => 'Error retrieving statistics: ' . $e->getMessage()
+			], 500);
+		}
 	}
 }  

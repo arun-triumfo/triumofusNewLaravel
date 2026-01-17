@@ -12,11 +12,20 @@
 		<tbody>
 			@foreach($data as $row)
 			<tr>
-				<td>{{ $row->thumbnail }}</td>
+				<td>
+					@if($row->thumbnail)
+						<img src="{{ asset('uploads/portfolio/'.$row->thumbnail) }}" alt="{{ $row->alttag }}" style="width:80px; height:80px; object-fit:cover; border-radius:6px; border:1px solid #e5e7eb;" />
+					@else
+						<span style="color:#9ca3af;">No Image</span>
+					@endif
+				</td>
 				<td>{{ $row->alttag }}</td>
 				<td>{{ $row->sequence }}</td>
 				<td><span class="badge">{{ $row->status=='1'?'Active':'Inactive' }}</span></td>
-				<td><a class="btn" href="{{ url('admin-panel/edit-portfolio') }}?id={{ $row->id }}">Edit</a></td>
+				<td>
+					<a class="btn" href="{{ url('admin-panel/edit-portfolio') }}?id={{ $row->id }}" style="padding:6px 12px; font-size:13px;">Edit</a>
+					<a class="btn secondary" href="{{ url('admin-panel/delete-portfolio') }}?id={{ $row->id }}&imgid={{ $row->thumbnail }}" style="padding:6px 12px; font-size:13px; margin-left:6px;" onclick="return confirm('Are you sure you want to delete this portfolio item?');">Delete</a>
+				</td>
 			</tr>
 			@endforeach
 		</tbody>

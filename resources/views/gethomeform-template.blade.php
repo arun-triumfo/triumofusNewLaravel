@@ -1,7 +1,7 @@
 <table cellpadding='0' cellspacing='0' width='650' bgcolor='efefef' border='0' style='margin:0 auto;font-family:"Calibri";border:1px solid #414141;'>
   <tr>
     <td align='center'>
-      <img src="https://www.triumfo.de/site/images/logo-mailer2.png" width="">
+      <img src="{{ config('app.url') }}/web/images/logo-mailer2.png" width="">
     </td>
   </tr>
   <tr>

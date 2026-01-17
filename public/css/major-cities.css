@@ -1,0 +1,135 @@
+.about-banner{
+    width: 100%;
+    background: url(/web/images/bgtopn.webp) no-repeat center center;
+    background-size: cover;
+    padding: 107px 0 100px;
+    text-align: center;
+    position: relative;
+}
+.about-banner::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+}
+.about-banner::after{
+    content: '';
+    display: block;
+    clear: both;
+}
+.about-banner .container{
+    position: relative;
+    z-index: 1;
+}
+.about-banner .main-title{
+    font-size: 50px;
+}
+.about-banner .main-title .city-name {
+    color: #e2bd3c;
+    text-transform: uppercase;
+    display: block;
+    font-size: 50px;
+    font-weight: 700;
+}
+.about-banner .breadcrumb{
+    justify-content: center;
+    margin: 1rem 0 2rem 0;
+    background: transparent;
+}
+.about-banner .breadcrumb ul{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
+.about-banner .breadcrumb ul li{
+    margin-right: 20px;
+    padding: 0 10px;
+    position: relative;
+    color: #fff;
+}
+.about-banner .breadcrumb ul li:after{
+    content: "/";
+    position: absolute;
+    right: -14px;
+    color: #fff;
+}
+.about-banner .breadcrumb ul li:nth-last-child(1)::after{
+    display: none;
+}
+.about-banner .breadcrumb ul li a{
+    color: #fff;
+}
+.about-banner .get-quote{
+    background: none;
+    border: 3px solid #fff;
+    padding: 12px 30px;
+    font-size: 20px;
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 40px;
+}
+.about-banner .get-quote:hover{
+    background: #e2bd3c;
+    text-decoration: none;
+}
+
+.location{
+    padding: 5rem 0;
+}
+.location .main-title{
+   border-bottom: 1px solid #0b98a850;
+}
+.location .main-title span{
+   border-bottom: 5px solid #0b98a8;
+   padding: 0 10px;
+}
+.location .cityname{
+    border: 1px solid #0b98a850;
+    margin-bottom: 30px;
+    display: flex;
+    position: relative;
+    text-align: center;
+    min-height: 150px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border-bottom: 2px solid #0b98a8c9;
+}
+.location .cityname a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    padding-left: 30px;
+    color: #000;
+    font-size: 20px;
+    font-weight: 500;
+}
+.location .cityname a::after{
+    content: "\f05b";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 20px;
+    position: absolute;
+    left: 0;
+    color: #ca1f26;
+    transition: ease 0.5s;
+}
+.location .cityname:hover{
+    border-color: #0b98a8;
+    background: #0a97a7;
+}
+.location .cityname:hover a{
+    color: #fff;
+}
+.location .cityname:hover a::after{
+    color: #fff;
+    transform: rotate(360deg);
+}

@@ -1,0 +1,183 @@
+.bannerbg{
+    display: block;
+    width: 100%;
+    position: relative;
+    background: url(/web/images/threeddesign.webp) no-repeat center;
+    padding: 130px 0;
+    text-align: center;
+    background-size: cover;
+}
+.bannerbg::after{
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.85);
+}
+.bannerbg .container{
+    position: relative;
+    z-index: 1;
+}
+.bannertitle{
+    display: block;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    color: #fff;
+    font-weight: 600;
+}
+.widthsmall{
+    width: 767px;
+    max-width: 100%;
+    margin:0 auto;
+}
+.formsection{
+    display: block;
+    position: relative;
+    padding: 30px 0;
+}
+.formbg{
+    display: block;
+    position: relative;
+    background: #fff;
+    border: 1px solid #efefef;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .1);
+    border-radius: 7px;
+    margin: 2rem 0;
+    padding: 30px;
+}
+.formbg .formtitle {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1.0;
+    color: #000;
+    margin-bottom: 1rem;
+    font-weight: 400;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 1px;
+}
+.formbg .formtitle span {
+    color: #009aac
+}
+.formbg p {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #414141;
+    margin-bottom: 0rem;
+}
+.formbg input[type='text'] {
+    display: block;
+    font-size: 1rem;
+    line-height: 52px;
+    height:47px;
+    border-radius: 3px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 15px;
+    color: #3d3d3d;
+    margin: 0.5rem 0;
+    background: #fff;
+    text-shadow: none;
+    border: 1px solid #ddd;
+}
+.formbg select {
+    display: block;
+    font-size: 1rem;
+    line-height: 52px;
+    height: 47px;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 15px;
+    color: #a29b9b;
+    margin: 0.5rem 0;
+    background: #fff;
+    text-shadow: none;
+    border: 1px solid #ddd;
+}
+.formbg textarea {
+    display: block;
+    font-size: 1rem;
+    line-height: 24px;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    color: #3d3d3d;
+    margin: 0.5rem 0 1rem;
+    background: #fff;
+    text-shadow: none;
+    border: 1px solid #ddd; height: 160px;
+}
+.formbg input[type='submit'] {
+    display: inline-block;
+    margin: 10px 0 0;
+    font-size: 20px;
+    line-height: 52px;
+    box-sizing: border-box;
+    padding: 0 35px;
+    border-radius: 0px;
+    color: #fff;
+    border: none;
+    text-shadow: none;
+    background: #009aac;
+    border-radius: 7px;
+    float: right;
+}
+.formbg .custom-drop-file {
+    position: relative;
+    padding: 10px 10px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    height: 52px;
+    margin: 6px 0;
+}
+.formbg .custom-drop-file input[type="file"] {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    z-index: 1;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+}
+.formbg .custom-drop-file p {
+    margin: 0;
+    color: #414141;
+    font-size: 0.65rem;
+    position: relative;
+}
+.formbg p span {
+    display: inline-block;
+    background: #414141;
+    padding: 9px 10px;
+    color: #fff;
+    font-size: 11px;
+}
+.iti.iti--allow-dropdown.iti--separate-dial-code {
+    width: 100%;
+    margin-top: 10px;
+}
+#phone{
+    margin-top: 10px !important;
+}
+@media (max-width:767px) {
+    .formbg input[type="submit"] {
+        display: inline-block;
+        margin: 7px 0;
+        font-size: 16px;
+    }
+    .bannerbg{
+        padding:70px 0;
+    }
+    .formbg{
+        padding: 30px 15px;
+    }
+}
+
+  
+

@@ -1,0 +1,393 @@
+.booth-idea-banner {
+    width: 100%;
+    background: url(/web/images/bgtopn.webp) center center/cover no-repeat;
+    padding: 130px 0 120px;
+    text-align: center;
+    position: relative;
+}
+.booth-idea-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+}
+.booth-idea-banner::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+.booth-idea-banner .container {
+    position: relative;
+    z-index: 1;
+}
+.booth-idea-banner .main-title {
+    font-size: 50px;
+}
+.booth-idea-banner .inputtop .form-control,
+.booth-idea-banner .inputtop .form-control {
+    height: 100%;
+    min-height: 53px;
+}
+.booth-idea-banner .searchbox {
+    margin: 30px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    background: #fff;
+    width: 96%;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border-radius: 10px;
+    padding: 1rem;
+}
+.booth-idea-banner .inputtop .bottonsearch {
+    width: 100%;
+    float: left;
+    text-align: center;
+    background: #009aac;
+    color: #fff;
+    border: 0;
+    height: 100%;
+    padding: 14px;
+}
+.booth-idea-banner .productpage {
+    width: 100%;
+    float: left;
+}
+.booth-idea-banner .filtersec {
+    width: 25%;
+    float: left;
+    padding: 0 15px;
+}
+.center-banner {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 120px 0 100px;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    background: linear-gradient(45deg, #00000096, #00000096) 0 0 / cover, url(/web/images/tell-us-your-requirements.webp) center center/cover no-repeat;
+}
+.center-banner .head-top {
+    font-size: 35px;
+    font-weight: 500;
+    color: #fff;
+    text-shadow: 3px 3px 5px #ca1f2685;
+    margin-bottom: 1rem;
+}
+.center-banner .main-title {
+    font-size: 45px;
+    font-weight: 600;
+    color: #fff;
+}
+.center-banner .btn-custom {
+    padding: 12px 30px;
+    font-size: 20px;
+    font-weight: 500;
+}
+.content-sec,
+.content-sec-bg {
+    padding: 5rem 0;
+}
+.content-sec p,
+.content-sec-bg p {
+    text-align: justify;
+    margin-bottom: 1rem;
+}
+.content-sec-bg {
+    background: #f5f5f5;
+}
+.content-sec h2, .content-sec h3, .content-sec h4 {
+    font-size: 36px;
+    color: #000;    font-weight: 600;
+    width: 100%;
+    
+    margin: 1rem 0;
+    text-align: left;
+}
+.process,
+.process-box.new-process ul li,
+.process-sec-bg {
+    background: #fff;
+}
+.process-sec-bg {
+    padding: 70px 0 40px;
+}
+.process-sec-bg h2 {
+    font-size: 36px;
+    color: #000;    font-weight: 600;
+    text-align: center;
+    padding: 10px 0;
+    line-height: 50px;
+}
+.process-sec-bg p {
+    font-size: 18px;
+    text-align: center;
+    color: #333;
+    padding: 10px 110px;
+    line-height: 30px;
+    font-weight: 400;
+}
+.process-box {
+    margin: 0;
+    padding: 0 0 80px;
+    width: 100%;
+}
+.process-box ul {
+    display: flex;
+    justify-content: space-between;
+    flex-flow: wrap;
+    list-style: none;
+}
+.process-box ul li {
+    flex: 0 0 23.5%;
+    text-align: center;
+    box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-bottom: 8px solid #0b98a8c9;
+    border-radius: 10px;
+    position: relative;
+    background: #009aac;
+}
+.process-box ul li .stap {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    left: 88px;
+    top: -30px;
+    border-radius: 50%;
+    color: #57b7c0;
+    font-weight: 600;
+    text-align: center;
+    line-height: 58px;
+    font-size: 35px;
+    border: 2px solid #57b7c0;
+}
+.process-box ul li h3 {
+    font-size: 18px;
+    text-align: center;
+    color: #fff;
+    padding: 10px 0;
+    line-height: 32px;
+    font-weight: 600;
+}
+.process-box ul li p {
+    font-size: 16px;
+    text-align: center;
+    color: #fff;
+    padding: 10px 0;
+    line-height: 30px;
+    font-weight: 400;
+}
+.content-sec ol,
+.content-sec ul {
+    display: block;
+    margin: 1rem 0;
+}
+.content-sec ol li,
+.content-sec ul li {
+    display: block;
+    padding-left: 30px;
+    color: #414141;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    text-align: justify;
+}
+.content-sec ol li::after,
+.content-sec ul li::after {
+    display: inline-block;
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: 0 0;
+    top: 5px;
+    left: 0;
+    border: 2px solid #c22c2b;
+    border-radius: 50%;
+    transition: 250ms ease-in-out;
+    text-decoration: none;
+    color: transparent;
+    content: "";
+    transform: rotate(145deg);
+}
+.alert-success {
+    color: red;
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+.booth-items {
+    padding: 1.5rem 0;
+}
+.booth-items .item-list {
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f5f5f5;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    position:relative;
+}
+.booth-items .item-list .product-details {
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: space-around;
+    align-items: center;
+    background: #0d97a8;
+}
+.booth-items .item-list .product-details a {
+    color: #fff;
+    width: 100%;
+    padding: 10px 0;
+}
+.booth-items .item-list .product-details a:last-child {
+    color: #fff;
+    background: #005664;
+    width: 100%;
+}
+
+#loaderbg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 99999;
+    display: none;
+}
+.loading {
+    height: 0;
+    width: 0;
+    padding: 15px;
+    border: 6px solid #fff;
+    border-right-color: #db2213;
+    border-radius: 22px;
+    -webkit-animation: 1s linear infinite rotate;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+@-webkit-keyframes rotate {
+    100% {
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+.booth-size{
+    padding: 5rem 0;
+    background: #000;
+}
+.booth-size .main-title,
+.booth-size .main-disc{
+    color:#fff;
+}
+.booth-size [class*='col-']{
+    margin:1rem 0;
+}
+.booth-size .swiper,
+.booth-size .swiper-pagination2 {
+    padding-top: 2rem;
+}
+.booth-size .booth {
+    background: #fafeff;
+    border: 1px solid #dddddd4d;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    text-align: center;
+}
+.booth-size .booth .head {
+    text-align: center;
+    color: #fff;
+    background: #ca1f26;
+    width: 100%;
+    display: block;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.boothcount{
+    display:block;
+    width:100%;
+    height: calc(100% - 50px);
+    position:absolute;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,0.9);
+    text-align:center;
+    color:#fff;
+    display:none;
+}
+.boothcount .countsbg{
+    display:block;
+    padding:0 1.5rem;
+    top:50%;
+    position:relative;
+    transform:translate(0,-50%);
+}
+.boothcount .countsbg .counttitle{
+    display:block;
+    font-size:3rem;
+    font-weight:bold;
+}
+.booth-size .booth:hover .boothcount{
+    display:block;
+    -webkit-animation: show 2s forwards; /* Safari 4+ */
+  -moz-animation:    show 2s forwards; /* Fx 5+ */
+  -o-animation:      show 2s forwards; /* Opera 12+ */
+  animation:         show 2s forwards; /* IE 10+, Fx 29+ */
+}
+@-webkit-keyframes show {
+  0%   { opacity: 0; }
+  50%   { opacity: 1; }
+  100% { opacity: 1; }
+}
+@-moz-keyframes show {
+  0%   { opacity: 0; }
+   50%   { opacity: 1; }
+  100% { opacity: 1; }
+}
+@-o-keyframes show {
+  0%   { opacity: 0; }
+   50%   { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes show {
+  0%   { opacity: 0; }
+   50%   { opacity: 1; }
+  100% { opacity: 1; }
+}
+@media (max-width: 991px) {
+    .process-box ul li {
+        flex: 0 0 48%;
+        margin-bottom: 15px;
+    }
+    .process-sec-bg p {
+        padding: 0 70px;
+    }
+}
+@media (max-width: 767px) {
+    .process-box ul li {
+        flex: 0 0 100%;
+        margin-bottom: 15px;
+    }
+    .process-sec-bg p {
+        padding: 0 30px;
+    }
+    .process-sec-bg {
+        padding: 30px 0;
+        background: #fff;
+    }
+    .process-sec-bg h2 {
+        font-size: 32px;
+    }
+}

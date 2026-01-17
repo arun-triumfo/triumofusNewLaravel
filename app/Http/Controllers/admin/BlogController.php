@@ -51,6 +51,7 @@ class BlogController extends Controller
 			'metadesc'    => $request->input('metadesc'),
 			'latestblog'  => $request->input('sidebarlimit'),
 			'status'      => '1',
+			'created_by'  => session('username') ?? session('useremail') ?? 'Admin',
 		];
 
 		// Use Eloquent create so timestamps (created_at) are auto-set
@@ -108,6 +109,7 @@ class BlogController extends Controller
 			'metadesc'    => $request->input('metadesc'),
 			'latestblog'  => $request->input('sidebarlimit'),
 			'status'      => $request->input('status'),
+			'updated_by'  => session('username') ?? session('useremail') ?? 'Admin',
 		);
 		$update = blog::where('id', $id)->update($data);
 		if($update<0){

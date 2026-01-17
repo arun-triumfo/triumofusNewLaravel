@@ -11,6 +11,28 @@ class tradeshow extends Model
 
 	protected $table = 'tradeshows';
 
+	protected $fillable = [
+		'event_name',
+		'slug',
+		'event_logo',
+		'alt_tag',
+		'fair_category',
+		'start_date',
+		'end_date',
+		'country_id',
+		'city_id',
+		'tradshow_title',
+		'description',
+		'bottom_title',
+		'bottom_desc',
+		'meta_title',
+		'meta_desc',
+		'sidebarLimit',
+		'status',
+		'created_by',
+		'updated_by'
+	];
+
 	public function city()
 	{
 		return $this->belongsTo(table_city::class, 'city_id');

@@ -34,8 +34,30 @@ class TradeshowController extends Controller
 		if(empty(session('useremail'))){
 		   return redirect('admin-panel'); 
 		}else{
-			$country = table_country::where('status','active')->get();
-			$city = table_city::where('status','active')->get();
+			// Filter countries to only US and UK
+			$country = table_country::where('status','active')
+				->where(function($q) {
+					$q->where('name', 'LIKE', '%United States%')
+						->orWhere('name', 'LIKE', '%US%')
+						->orWhere('name', 'LIKE', '%USA%')
+						->orWhere('name', 'LIKE', '%United Kingdom%')
+						->orWhere('name', 'LIKE', '%UK%')
+						->orWhere('name', '=', 'United States')
+						->orWhere('name', '=', 'US')
+						->orWhere('name', '=', 'USA')
+						->orWhere('name', '=', 'United Kingdom')
+						->orWhere('name', '=', 'UK');
+				})
+				->get();
+			
+			// Get country IDs for US and UK
+			$countryIds = $country->pluck('id')->toArray();
+			
+			// Filter cities to only show cities from US and UK countries
+			$city = table_city::where('status','active')
+				->whereIn('country_id', $countryIds)
+				->get();
+			
 			$faircat = fair_category::where('status','active')->get();
 			return view('admin.add-tradeshow', compact('country','city','faircat'));
 		} 
@@ -74,7 +96,7 @@ class TradeshowController extends Controller
 			'bottom_desc'     => $request->input('botdesc'),
 			'meta_title'      => $request->input('metatitle'),
 			'meta_desc'       => $request->input('metadesc'),
-			'created_by'      => session('username'),
+			'created_by'      => session('username') ?? session('useremail') ?? 'Admin',
 			'status'          => '1',
 		];
 
@@ -92,8 +114,40 @@ class TradeshowController extends Controller
 		}else{
 			$id= $_GET['id'];
 			$tradedata = tradeshow::where('id', $id)->get();
-			$country = table_country::where('status','active')->get();
-			$city = table_city::where('status','active')->get();
+			$item = $tradedata->first();
+			
+			// Filter countries to only US and UK
+			$country = table_country::where('status','active')
+				->where(function($q) {
+					$q->where('name', 'LIKE', '%United States%')
+						->orWhere('name', 'LIKE', '%US%')
+						->orWhere('name', 'LIKE', '%USA%')
+						->orWhere('name', 'LIKE', '%United Kingdom%')
+						->orWhere('name', 'LIKE', '%UK%')
+						->orWhere('name', '=', 'United States')
+						->orWhere('name', '=', 'US')
+						->orWhere('name', '=', 'USA')
+						->orWhere('name', '=', 'United Kingdom')
+						->orWhere('name', '=', 'UK');
+				})
+				->get();
+			
+			// Get country IDs for US and UK
+			$countryIds = $country->pluck('id')->toArray();
+			
+			// Filter cities to only show cities from US and UK countries
+			// Also include the currently selected city if it exists (even if not from US/UK)
+			$cityQuery = table_city::where('status','active')
+				->where(function($q) use ($countryIds, $item) {
+					$q->whereIn('country_id', $countryIds);
+					// Include current city if it exists
+					if($item && $item->city_id) {
+						$q->orWhere('id', $item->city_id);
+					}
+				});
+			
+			$city = $cityQuery->get();
+			
 			$faircat = fair_category::where('status','active')->get();
 			return view('admin.edit-tradeshow', compact('tradedata','country','city','faircat'));
 		} 
@@ -135,7 +189,7 @@ class TradeshowController extends Controller
 			'bottom_desc'     => $request->input('botdesc'),
 			'meta_title'      => $request->input('metatitle'),
 			'meta_desc'       => $request->input('metadesc'),
-			'updated_by'      => session('username'),
+			'updated_by'      => session('username') ?? session('useremail') ?? 'Admin',
 			'status'          => '1',
 		);
 		$update = tradeshow::where('id', $id)->update($data);

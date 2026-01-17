@@ -2,6 +2,34 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+Route::get('/test-email', function () {
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host       = env('MAIL_HOST');
+        $mail->SMTPAuth   = true;
+        $mail->Username   = env('MAIL_USERNAME');
+        $mail->Password   = env('MAIL_PASSWORD');
+        $mail->SMTPSecure = env('MAIL_ENCRYPTION');
+        $mail->Port       = (int) env('MAIL_PORT');
+
+        $mail->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+        $mail->addAddress(env('MAIL_TO_ADDRESS'), 'Test User');
+
+        $mail->isHTML(true);
+        $mail->Subject = 'Test Email from Laravel Route';
+        $mail->Body    = 'This is a <b>test email</b> sent directly from Laravel route using PHPMailer.';
+
+        $mail->send();
+        return '✅ Test email sent successfully!';
+    } catch (Exception $e) {
+        return "❌ Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+    }
+});
+
 
 /*
 |--------------------------------------------------------------------------
@@ -20,9 +48,7 @@ Route::get('/clear-cache', function() {
 	return 'DONE';
 });
 
-Route::get('/', function () {
-	return redirect('admin-panel');
-});
+Route::get('/', 'App\\Http\\Controllers\\Frontend\\FrontendController@index')->name('home');
 
 // moved catch-all dynamic route to bottom so specific routes match first
 
@@ -46,6 +72,7 @@ Route::post('update-navigation', 'App\\Http\\Controllers\\admin\\PageController@
 Route::get('delete-navigation', 'App\\Http\\Controllers\\admin\\PageController@deleteNavigation');
 
 Route::get('admin-panel/view-rentalexhibition', 'App\\Http\\Controllers\\admin\\RentalController@index');
+Route::get('admin-panel/view-click-statistics', 'App\\Http\\Controllers\\admin\\RentalController@viewClickStatistics');
 Route::get('admin-panel/create-rentalexhibition', 'App\\Http\\Controllers\\admin\\RentalController@createRentalexhibition');
 Route::post('insert-rentalexhibition', 'App\\Http\\Controllers\\admin\\RentalController@insertRentalexhibition')->name('insert-rentalexhibition');
 Route::get('admin-panel/edit-rentalexhibition', 'App\\Http\\Controllers\\admin\\RentalController@editRentalexhibition');
@@ -98,11 +125,38 @@ Route::post('getsearchbooth','App\\Http\\Controllers\\admin\\RentalController@se
 Route::post('blogform','App\\Http\\Controllers\\admin\\MailControllerr@saveblogform')->name('blogform');
 Route::post('home-form','App\\Http\\Controllers\\admin\\MailControllerr@savehomeform')->name('home-form');
 
+Route::get('admin-panel/view-leads', 'App\\Http\\Controllers\\admin\\LeadController@index');
+Route::get('admin-panel/view-lead/{id}', 'App\\Http\\Controllers\\admin\\LeadController@viewLead');
+Route::get('admin-panel/delete-lead/{id}', 'App\\Http\\Controllers\\admin\\LeadController@deleteLead');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
 
 require __DIR__.'/auth.php';
+
+// Frontend static routes
+Route::get('/about-us', 'App\\Http\\Controllers\\Frontend\\FrontendController@about')->name('about');
+Route::get('/about', 'App\\Http\\Controllers\\Frontend\\FrontendController@about');
+Route::get('/services', 'App\\Http\\Controllers\\Frontend\\FrontendController@services')->name('services');
+Route::get('/contact-us', 'App\\Http\\Controllers\\Frontend\\FrontendController@contact')->name('contact-us');
+Route::get('/blog', 'App\\Http\\Controllers\\Frontend\\FrontendController@blog')->name('blog');
+Route::get('/blog/page/{page}', 'App\\Http\\Controllers\\Frontend\\FrontendController@blog')->name('blog.page');
+Route::get('/blog/{slug}', 'App\\Http\\Controllers\\Frontend\\FrontendController@blogDetail')->name('blog.detail');
+Route::get('/portfolio', 'App\\Http\\Controllers\\Frontend\\FrontendController@portfolio')->name('portfolio');
+Route::get('/testimonials', 'App\\Http\\Controllers\\Frontend\\FrontendController@testimonials')->name('testimonials');
+Route::get('/faq', 'App\\Http\\Controllers\\Frontend\\FrontendController@faq')->name('faq');
+Route::get('/thank-you', 'App\\Http\\Controllers\\Frontend\\FrontendController@thankYou')->name('thank-you');
+Route::get('/get-booth-quotation', 'App\\Http\\Controllers\\Frontend\\FrontendController@getBoothQuotation')->name('get-booth-quotation');
+Route::get('/get-free-3d-design', 'App\\Http\\Controllers\\Frontend\\FrontendController@getFree3dDesign')->name('get-free-3d-design');
+Route::get('/schedule-a-call', 'App\\Http\\Controllers\\Frontend\\FrontendController@scheduleCall')->name('schedule-a-call');
+Route::get('/major-exhibiting-cities', 'App\\Http\\Controllers\\Frontend\\FrontendController@majorExhibitingCities')->name('major-exhibiting-cities');
+Route::get('/trade-show-booth-display-rentals', 'App\\Http\\Controllers\\Frontend\\FrontendController@tradeShowBoothDisplayRentals')->name('trade-show-booth-display-rentals');
+Route::get('/upcoming-trade-show', 'App\\Http\\Controllers\\Frontend\\FrontendController@upcomingTradeShow')->name('upcoming-trade-show');
+Route::get('/upcoming-trade-show/page/{page}', 'App\\Http\\Controllers\\Frontend\\FrontendController@upcomingTradeShow')->name('upcoming-trade-show.page');
+Route::get('/upcoming-trade-show/{slug}', 'App\\Http\\Controllers\\Frontend\\FrontendController@upcomingTradeShowDetail')->name('upcoming-trade-show.detail');
+Route::get('/custom-exhibit-rental', 'App\\Http\\Controllers\\admin\\PageController@viewpages');
+Route::get('/exhibition-stand-builders', 'App\\Http\\Controllers\\admin\\PageController@viewpages');
 
 // Catch-all dynamic front routes (must remain last)
 Route::get('{mainurl?}/{suburl?}', function ($mainurl = null, $suburl = null) {
@@ -154,4 +208,6 @@ Route::get('{mainurl?}/{suburl?}', function ($mainurl = null, $suburl = null) {
 	}
 	abort(404);
 })->where(['mainurl' => '.*', 'suburl' => '.*']);
+
+
 

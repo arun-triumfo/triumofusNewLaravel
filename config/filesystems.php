@@ -60,14 +60,13 @@ return [
     | Symbolic Links
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
+    | Symbolic links are disabled for shared hosting compatibility.
+    | All files should be stored directly in the public directory.
     |
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        // Symbolic links disabled - not supported on shared hosting
     ],
 
 ];

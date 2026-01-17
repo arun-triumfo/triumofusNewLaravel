@@ -37,7 +37,7 @@
 			<div class="section-title">Content</div>
 			<div class="form-group">
 				<label>Blog Description <span style="color:#ef4444;">*</span></label>
-				<textarea name="descrption" rows="8" class="form-control" required></textarea>
+				<textarea name="descrption" id="blogDescription" rows="8" class="form-control" required></textarea>
 			</div>
 
 			<div class="section-title">Featured Image</div>
@@ -71,4 +71,28 @@
 		</form>
 	</div>
 </div>
+
+<!-- CKEditor -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+	CKEDITOR.replace('blogDescription', {
+		height: 500,
+		toolbar: [
+			{ name: 'document', items: ['Source', '-', 'Preview'] },
+			{ name: 'clipboard', items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo'] },
+			{ name: 'editing', items: ['Find', 'Replace', '-', 'SelectAll'] },
+			'/',
+			{ name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat'] },
+			{ name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'] },
+			{ name: 'links', items: ['Link', 'Unlink', 'Anchor'] },
+			{ name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar', 'PageBreak'] },
+			'/',
+			{ name: 'styles', items: ['Styles', 'Format', 'Font', 'FontSize'] },
+			{ name: 'colors', items: ['TextColor', 'BGColor'] },
+			{ name: 'tools', items: ['Maximize', 'ShowBlocks'] }
+		],
+		filebrowserUploadUrl: '{{ url("admin-panel/upload-image") }}',
+		filebrowserUploadMethod: 'form'
+	});
+</script>
 @endsection

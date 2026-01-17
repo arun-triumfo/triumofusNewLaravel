@@ -67,16 +67,20 @@ class FormController extends Controller
 			$mail->SMTPDebug = 0;
 			//$mail->isSMTP();
 			$mail->CharSet = 'UTF-8';
-			$mail->Host = 'smtpcorp.netcore.co.in';             //  smtp host
+			$mail->Host = env('MAIL_HOST');             //  smtp host
 			$mail->SMTPAuth = true;
-			$mail->Username = 'noreply@triumfo.de';   //  sender username
-			$mail->Password = '@Xama3513#25$';       // sender password
-			$mail->SMTPSecure = 'tls';                  // encryption - ssl/tls
-			$mail->Port = 587;                          // port - 587/465
-			$mail->setFrom('noreply@triumfo.de', 'Triumfo Inc.');  // Sender
-			$mail->addAddress('enquiry@triumfo.us');  // Recipient
-			//$mail->addBCC('php@triumfo.de');
-			$mail->addBCC('leads.triumfo@gmail.com');
+			$mail->Username = env('MAIL_USERNAME');   //  sender username
+			$mail->Password = env('MAIL_PASSWORD');       // sender password
+			$mail->SMTPSecure = env('MAIL_ENCRYPTION');                  // encryption - ssl/tls
+			$mail->Port = (int) env('MAIL_PORT');                          // port - 587/465
+			$mail->setFrom(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));  // Sender
+			$mail->addAddress(env('MAIL_TO_ADDRESS'));  // Recipient
+			if(env('MAIL_BCC_ADDRESS_1')) {
+				$mail->addBCC(env('MAIL_BCC_ADDRESS_1'));
+			}
+			if(env('MAIL_BCC_ADDRESS_2')) {
+				$mail->addBCC(env('MAIL_BCC_ADDRESS_2'));
+			}
 			if($request->hasfile('uploadfile')){
 				$totalFiles = count($_FILES['uploadfile']['tmp_name']);
 				for ($i = 0; $i < $totalFiles; $i++) {

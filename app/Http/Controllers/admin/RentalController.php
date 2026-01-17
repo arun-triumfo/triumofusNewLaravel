@@ -8,17 +8,84 @@ use DB;
 use App\Models\navigation;
 use App\Models\rentalexhibition;
 use App\Models\rentalimage;
+use Illuminate\Support\Str;
 
 class RentalController extends Controller
 {
 	//
 	public function index()
 	{
-		if(empty(session('useremail'))){
+		if (empty(session('useremail'))){
 		   return redirect('admin-panel'); 
 		}else{
-			$data = rentalexhibition::get();
-			return view('admin.view-rentalexhibition', compact('data'));
+			$boothSizeFilter = request()->get('booth_size');
+			$search = request()->get('search');
+			$rentalsQuery = rentalexhibition::select('id','skucode','boothsize','url','thumbnail','alttag','title','description','status','click_count');
+			if ($search) {
+				$rentalsQuery->where(function($q) use ($search){
+					$q->where('skucode','like','%'.$search.'%')
+						->orWhere('boothsize','like','%'.$search.'%')
+						->orWhere('url','like','%'.$search.'%');
+				});
+			}
+			if ($boothSizeFilter) {
+				$rentalsQuery->where('boothsize', $boothSizeFilter);
+			}
+			$data = $rentalsQuery->orderBy('skucode','ASC')->get();
+
+			$designPaths = $data->map(function($item){
+				$slug = trim(strtolower($item->url));
+				$boothSlug = trim(strtolower($item->boothsize));
+				$key = '/'.$boothSlug.'-trade-show-booth/'.$slug;
+				return [
+					'key' => $key,
+					'slug' => $slug,
+					'booth' => $boothSlug,
+				];
+			})->unique('key');
+
+			$leadCountsBySlug = [];
+			if ($designPaths->isNotEmpty()) {
+				$leadTotals = DB::table('leads')
+					->select(DB::raw('LOWER(pageurl) as pageurl'), DB::raw('COUNT(*) as total'))
+					->whereNotNull('pageurl')
+					->groupBy(DB::raw('LOWER(pageurl)'))
+					->get();
+
+				foreach ($designPaths as $entry) {
+					$leadCountsBySlug[$entry['key']] = $leadTotals
+						->filter(function($lead) use ($entry) {
+							return Str::contains($lead->pageurl, $entry['key']);
+						})
+						->sum('total');
+				}
+			}
+
+			$statisticsQuery = DB::table('rentalexhibitions')
+				->select('id','skucode','boothsize','url','thumbnail','click_count','status')
+				->where('status','1');
+			if ($boothSizeFilter) {
+				$statisticsQuery->where('boothsize', $boothSizeFilter);
+			}
+			$statistics = $statisticsQuery->orderBy('click_count','DESC')->orderBy('skucode','ASC')->get();
+
+			$totalClicks = DB::table('rentalexhibitions')->where('status','1')->sum('click_count');
+			$boothSizes = DB::table('rentalexhibitions')
+				->select('boothsize')
+				->where('status','1')
+				->distinct()
+				->orderBy('boothsize','ASC')
+				->pluck('boothsize');
+
+			return view('admin.view-rentalexhibition', [
+				'data' => $data,
+				'statistics' => $statistics,
+				'totalClicks' => $totalClicks,
+				'boothSizes' => $boothSizes,
+				'boothSizeFilter' => $boothSizeFilter,
+				'search' => $search,
+				'leadCounts' => $leadCountsBySlug,
+			]);
 		}
 	}
 	public function createRentalexhibition()
@@ -57,6 +124,8 @@ class RentalController extends Controller
 			'boothtype'     => $request->input('boothtype'),
 			'thumbnail'     => $thumbimg,
 			'alttag'        => $request->input('alttag'),
+			'title'         => $request->input('title'),
+			'description'   => $request->input('description'),
 			'metatitle'     => $request->input('metatitle'),
 			'metadesc'      => $request->input('metadesc'),
 			'createdby'     => session('username'),
@@ -144,6 +213,8 @@ class RentalController extends Controller
 			'boothtype'     => $request->input('boothtype'),
 			'thumbnail'     => $thumbimg,
 			'alttag'        => $request->input('alttag'),
+			'title'         => $request->input('title'),
+			'description'   => $request->input('description'),
 			'metatitle'     => $request->input('metatitle'),
 			'metadesc'      => $request->input('metadesc'),
 			'createdby'     => session('username'),
@@ -266,6 +337,29 @@ class RentalController extends Controller
 			<div class="getquoteebg"><a href="'.url("/").'/trade-show-booth-rental/">View Other Booth Sizes</a></div>
 			 </div>';
 			return Response($noresult);
+		}
+	}
+
+	/**
+	 * View click statistics for booth designs
+	 */
+	public function viewClickStatistics()
+	{
+		if (empty(session('useremail'))){
+		   return redirect('admin-panel'); 
+		}else{
+			$query = [];
+			if ($boothSize = request()->get('booth_size')) {
+				$query['booth_size'] = $boothSize;
+			}
+			if ($search = request()->get('search')) {
+				$query['search'] = $search;
+			}
+			$url = 'admin-panel/view-rentalexhibition';
+			if (!empty($query)) {
+				$url .= '?' . http_build_query($query);
+			}
+			return redirect($url);
 		}
 	}
 }

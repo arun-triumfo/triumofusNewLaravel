@@ -33,10 +33,12 @@
 				<a href="{{ url('admin-panel/dashboard') }}" class="{{ request()->is('admin-panel/dashboard') ? 'active':'' }}">Dashboard</a>
 				<a href="{{ url('admin-panel/view-navigation') }}" class="{{ request()->is('admin-panel/view-navigation') ? 'active':'' }}">Navigation</a>
 				<a href="{{ url('admin-panel/view-rentalexhibition') }}">Rental Exhibitions</a>
+				<a href="{{ url('admin-panel/view-click-statistics') }}">Click Statistics</a>
 				<a href="{{ url('admin-panel/view-majorcity') }}">Major Cities</a>
 				<a href="{{ url('admin-panel/view-blog') }}">Blog</a>
 				<a href="{{ url('admin-panel/view-tradeshow') }}">Tradeshows</a>
 				<a href="{{ url('admin-panel/view-portfolio') }}">Portfolio</a>
+				<a href="{{ url('admin-panel/view-leads') }}">Leads</a>
 				<a href="{{ url('logout') }}">Logout</a>
 			</nav>
 		</aside>

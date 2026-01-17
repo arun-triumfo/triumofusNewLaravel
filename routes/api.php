@@ -27,6 +27,8 @@ Route::get('/images/uploads/{folder}/{filename}', 'App\\Http\\Controllers\\Api\\
 
 Route::get('/rental/booth-size', 'App\\Http\\Controllers\\Api\\RentalApiController@getBoothSizePageData');
 Route::get('/rental/booth-size/{boothSize}/{subUrl?}', 'App\\Http\\Controllers\\Api\\RentalApiController@getBoothSizePageByPath');
+Route::post('/rental/track-click', 'App\\Http\\Controllers\\Api\\RentalApiController@trackClick');
+Route::get('/rental/click-statistics', 'App\\Http\\Controllers\\Api\\RentalApiController@getClickStatistics');
 
 Route::prefix('cities')->group(function () {
 	Route::get('/major-exhibiting', 'App\\Http\\Controllers\\Api\\CityApiController@getMajorExhibitingCities');
